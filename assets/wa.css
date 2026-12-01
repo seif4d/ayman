@@ -1,0 +1,17 @@
+/* Floating WhatsApp button */
+.wa-fab{position:fixed;right:32px;bottom:32px;z-index:450;display:flex;align-items:center;height:56px;min-width:56px;padding:0;border-radius:100px;background:#25D366;color:#fff;text-decoration:none;font-family:inherit;box-shadow:0 14px 34px -12px rgba(18,140,70,.65),0 2px 6px rgba(0,0,0,.12);opacity:0;transform:translateY(24px) scale(.8);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),box-shadow .3s,background .3s;-webkit-tap-highlight-color:transparent}
+.wa-fab.on{opacity:1;transform:none}
+.wa-fab .wa-ic{width:56px;height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:center;position:relative}
+.wa-fab .wa-ic svg{width:28px;height:28px;display:block}
+.wa-fab .wa-tx{max-width:0;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:-.01em;transition:max-width .5s cubic-bezier(.16,1,.3,1),padding .5s cubic-bezier(.16,1,.3,1);padding-right:0}
+.wa-fab:hover,.wa-fab.peek{background:#1EBE5A;box-shadow:0 18px 40px -12px rgba(18,140,70,.75),0 2px 6px rgba(0,0,0,.12)}
+.wa-fab:hover .wa-tx,.wa-fab.peek .wa-tx{max-width:180px;padding-right:22px}
+.wa-fab:active{transform:scale(.94)}
+.wa-fab:focus-visible{outline:3px solid #FF4800;outline-offset:3px}
+.wa-fab .wa-ic::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waRing 2.6s cubic-bezier(.16,1,.3,1) 1.2s 3;opacity:0;pointer-events:none}
+.wa-fab .wa-dot{position:absolute;top:9px;right:9px;width:11px;height:11px;border-radius:50%;background:#FF4800;border:2px solid #25D366}
+@keyframes waRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+body.wa-hide .wa-fab{opacity:0;pointer-events:none;transform:translateY(24px) scale(.8)}
+@media(max-width:768px){.wa-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));height:52px;min-width:52px}.wa-fab .wa-ic{width:52px;height:52px;flex-basis:52px}.wa-fab .wa-ic svg{width:26px;height:26px}}
+@media (prefers-reduced-motion: reduce){.wa-fab,.wa-fab .wa-tx{transition:none}.wa-fab .wa-ic::before{animation:none}}
+@media print{.wa-fab{display:none}}
